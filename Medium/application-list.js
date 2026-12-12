@@ -1,5 +1,7 @@
 window.applicationList = [
+	{"path":"henji-no-shiori/index.html","name":"返事の栞","description":"未来の自分への手紙を下書きし、問いや日々のメモ・写真を添えて、指定日に開封できます。返事を書いて往復書簡を検索し、手紙や返事の一節から次の問いを作れます。"},
 	{"path":"kutsu-no-debancho/index.html","name":"靴の出番帳","description":"靴の着用・手入れ・修理を記録し、外出の予定に合わせて履ける靴を確認できます。"},
+	{"path":"mimi-no-yacho-techo/index.html","name":"耳の野鳥手帖","description":"野鳥3種の練習用合成音を図鑑で絞り込んで試聴し、2つの音源を区間ループで聞き比べてメモを残せます。鳴き声クイズと間違えた問題の復習ができ、録音や音声ファイルを添えた観察記録をブラウザ内で保存・編集できます。"},
 	{"path":"otomado/index.html","name":"音窓","description":"取り込んだ音声を聞き返し、気になる区間をカードにして音の散歩を組み立てるアプリ。"},
 	{"path":"rangai-biyori/index.html","name":"欄外日和","description":"資料を読みながら欄外メモを残し、読み返したい箇所やそこから生まれた問いを整理できます。"},
 	{"path":"roji-no-chokoshitsu/index.html","name":"路地の調光室","description":"今の地図と古地図を重ねて散歩の経路を考え、道中の発見を記録できます。"},

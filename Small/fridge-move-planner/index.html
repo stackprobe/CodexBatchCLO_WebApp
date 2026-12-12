@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>冷蔵庫の荷ほどき</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./illustration.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i class="fridge-icon"></i></span>冷蔵庫の荷ほどき</a>
+      <a class="nav-link" href="#plan">献立を見る <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span aria-hidden="true"></span> 引っ越し前の使い切り計画</div>
+        <h1 id="hero-title">冷蔵庫の荷ほどき<span>。</span></h1>
+        <p>引っ越しまでに、冷蔵庫をすっきり。<br>残り食材と調理できる時間から、毎日の献立を組み立てます。</p>
+      </div>
+      <canvas class="hero-art" id="hero-art" width="900" height="510" aria-hidden="true"></canvas>
+    </section>
+
+    <div class="input-grid">
+      <section class="panel" aria-labelledby="ingredients-title">
+        <div class="section-heading">
+          <span class="section-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-2 9H6l-2-9Zm4 0 4-6 4 6M9 13v3m6-3v3"/></svg></span>
+          <div><h2 id="ingredients-title">残り食材</h2><p>使い切りたい食材を登録しましょう。</p></div>
+        </div>
+        <form id="ingredient-form" class="ingredient-form" novalidate>
+          <div class="ingredient-fields">
+            <div class="field"><label for="food-name">食材名</label><input id="food-name" placeholder="例：ほうれん草" required aria-describedby="name-error"><small id="name-error" class="error"></small></div>
+            <div class="field"><label for="food-amount">数量</label><input id="food-amount" type="number" inputmode="decimal" step="any" placeholder="0" required aria-describedby="amount-error"><small id="amount-error" class="error"></small></div>
+            <div class="field"><label for="food-unit">単位</label><select id="food-unit" aria-describedby="unit-error"><option>個</option><option>束</option><option>g</option><option>mL</option></select><small id="unit-error" class="error"></small></div>
+            <div class="field"><label for="food-date">使い切り目安日</label><input id="food-date" type="date" required aria-describedby="food-date-error"><small id="food-date-error" class="error"></small></div>
+          </div>
+          <div class="form-actions"><button class="button button-add" type="submit" id="add-food"><span aria-hidden="true">＋</span> 追加</button><button class="button button-quiet" type="button" id="cancel-edit" hidden>キャンセル</button></div>
+          <small class="error" id="ingredient-error" role="status"></small>
+        </form>
+        <div class="inventory-header"><h3>登録済みの食材</h3><span id="food-count" class="count">0 件</span></div>
+        <div id="food-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <span class="section-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-11 4h2m3 0h1"/></svg></span>
+          <div><h2 id="schedule-title">調理予定</h2><p>日ごとに調理できる時間を設定します。</p></div>
+        </div>
+        <div class="field end-field"><label for="end-date">冷蔵庫を空にする日</label><input id="end-date" type="date" required aria-describedby="end-error"><small class="error" id="end-error"></small></div>
+        <div class="schedule-header"><h3 id="minutes-heading">調理できる時間</h3><span>0分は調理なし</span></div>
+        <div class="schedule" id="schedule" aria-labelledby="minutes-heading"></div>
+      </section>
+    </div>
+
+    <section class="panel plan" id="plan" aria-labelledby="plan-title">
+      <div class="plan-header">
+        <div class="section-heading">
+          <span class="section-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 1-4 5-4 9h4"/></svg></span>
+          <div><h2 id="plan-title">献立と残り食材</h2><p>目安日が近い食材から、調理時間に合わせて使い切ります。</p></div>
+        </div>
+        <button class="button button-primary" type="button" id="make-plan">計画を作る <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="stale" class="stale" role="status" hidden>入力変更あり</p>
+      <p id="save-error" class="error" role="status" hidden>保存できませんでした。このブラウザのローカルストレージ設定をご確認ください。</p>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

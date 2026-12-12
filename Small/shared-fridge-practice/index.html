@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>まかない当番の練習帳</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"><i></i></span>まかない当番の練習帳</a>
+      <span class="header-note">共用冷蔵庫の使い方を練習</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="exercise-title">
+      <div class="hero-copy">
+        <p class="date"><span aria-hidden="true" class="calendar"></span>お題の基準日 <time id="exercise-date"></time></p>
+        <h1 id="exercise-title">今日のまかない、<br>何にする？</h1>
+        <p class="hero-description">取り置きを守りながら、使い切りたい日が近い食材を<br class="desktop-break">優先して献立を選びましょう。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div><span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
+        <div class="fridge-shadow"></div><div class="fridge"><div class="freezer"><i></i></div><div class="fridge-door"><i></i><span class="magnet">✿</span><span class="fridge-note"></span></div></div>
+        <span class="art-food art-egg">🥚</span><span class="art-food art-carrot">🥕</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section aria-labelledby="stock-title">
+        <div class="section-heading">
+          <span class="section-icon" aria-hidden="true">❄</span>
+          <div><h2 id="stock-title">共用冷蔵庫</h2><p>使い切りたい日と、使える量を確認しましょう。</p></div>
+        </div>
+        <div class="stock-grid" id="stock-list"></div>
+      </section>
+
+      <section class="meal-panel" aria-labelledby="meal-title">
+        <div class="section-heading">
+          <span class="section-icon meal-icon" aria-hidden="true">♨</span>
+          <div><h2 id="meal-title">献立を選ぶ</h2><p>1人前に必要な食材と量を表示しています。</p></div>
+        </div>
+        <fieldset class="meal-options" id="meal-options"><legend class="sr-only">作る献立</legend></fieldset>
+        <section class="estimate" id="estimate" aria-labelledby="estimate-title" hidden>
+          <div class="estimate-heading"><h3 id="estimate-title">調理後の試算</h3><span id="capacity" class="capacity" role="status"></span></div>
+          <p id="shortage" class="shortage" hidden></p>
+          <label class="servings" id="servings-field" hidden>作る人数 <select id="servings"></select></label>
+          <dl id="remaining" class="remaining" aria-label="調理後の食材の残量"></dl>
+        </section>
+        <button type="button" class="primary" id="confirm" disabled>この献立で作る <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+
+    <section class="result" id="result" aria-labelledby="result-title" hidden>
+      <div class="section-heading">
+        <span class="section-icon" aria-hidden="true">✓</span>
+        <div><h2 id="result-title" tabindex="-1">練習結果</h2><p id="result-meal"></p></div>
+      </div>
+      <div class="result-grid">
+        <div><h3>今日・明日の食材</h3><ul id="urgent-result" class="result-list"></ul></div>
+        <div><h3 id="reserve-heading">取り置き</h3><ul id="reserve-result" class="result-list"></ul></div>
+      </div>
+      <button type="button" class="reset" id="reset">やり直す</button>
+    </section>
+  </main>
+</body>
+</html>

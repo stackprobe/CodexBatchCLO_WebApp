@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c33">
+  <title>余白編集室</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">余</span>
+        <span class="brand-name">余白編集室</span>
+      </div>
+      <div class="edition">
+        <span id="issue-label">読み込み中</span>
+        <span id="save-status" role="status">保存データを確認中…</span>
+      </div>
+    </div>
+  </header>
+  <nav class="navigation" aria-label="主な画面">
+    <div class="wrap nav-inner">
+      <button type="button" data-action="navigate" data-page="questions" disabled>問い</button>
+      <button type="button" data-action="navigate" data-page="shelf" disabled>資料棚</button>
+      <button type="button" data-action="navigate" data-page="desk" disabled>編集台</button>
+      <button type="button" data-action="navigate" data-page="history" disabled>刊行履歴</button>
+    </div>
+  </nav>
+  <main id="main" class="wrap main" tabindex="-1">
+    <div class="notice" id="notice" hidden>
+      <p id="notice-text" role="status"></p>
+      <button id="retry" class="button" type="button" data-action="retry" hidden>再試行</button>
+    </div>
+    <div id="page">
+      <h1 tabindex="-1">余白編集室を開いています</h1>
+      <noscript><p>編集室を開くには JavaScript を有効にしてください。</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

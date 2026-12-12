@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ef">
+  <title>宇宙飛行士のレスキュー献立</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand"><span class="brand-icon" aria-hidden="true">✳</span> レスキュー献立</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="hero-label"><span aria-hidden="true"></span> 宇宙船の食料室</p>
+        <h1 id="title">宇宙飛行士の<br><strong>レスキュー献立</strong></h1>
+        <p class="hero-description">冷蔵庫の余り物と備蓄食品で、今日の一品を決めよう。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="planet"></div>
+        <div class="planet-ring"></div>
+        <div class="orbit"></div>
+        <div class="satellite"></div>
+        <span class="star star-one">✦</span>
+        <span class="star star-two">✧</span>
+        <span class="star star-three">✦</span>
+        <span class="star star-four">·</span>
+        <div class="can">
+          <div class="can-body"><div class="can-label"><span>✳</span><small>ツナ</small></div></div>
+          <div class="can-lid"><div class="can-tab"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card input-card" aria-labelledby="input-title">
+      <h2 id="input-title"><span class="section-icon icon-input" aria-hidden="true"></span>食材を入力</h2>
+      <form id="ingredients-form">
+        <p id="input-help" class="help">食材は読点、カンマ、または改行で区切ってください。片方だけでも抽選できます。</p>
+        <div class="fields">
+          <div class="field">
+            <label for="fridge"><span class="field-dot fridge-dot" aria-hidden="true"></span>冷蔵庫の余り物</label>
+            <textarea id="fridge" name="fridge" rows="2" placeholder="例）キャベツ、卵" aria-describedby="input-help"></textarea>
+          </div>
+          <div class="field">
+            <label for="pantry"><span class="field-dot pantry-dot" aria-hidden="true"></span>使ってよい備蓄食品</label>
+            <textarea id="pantry" name="pantry" rows="2" placeholder="例）ツナ缶" aria-describedby="input-help"></textarea>
+          </div>
+        </div>
+        <div class="form-bottom">
+          <button type="submit" class="primary"><span aria-hidden="true">✦</span> 献立を引く</button>
+          <p class="pantry-note">塩・こしょう・油・水は入力不要</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="card result-card" aria-labelledby="result-title">
+      <h2 id="result-title"><span class="section-icon icon-result" aria-hidden="true"></span>今日の献立</h2>
+      <div id="result" aria-live="polite" aria-atomic="true">
+        <p class="result-message empty">抽選すると、ここに献立が表示されます。</p>
+      </div>
+      <button id="redraw" class="secondary" type="button" hidden><span aria-hidden="true">↻</span> 別の献立を引く</button>
+    </section>
+  </main>
+</body>
+</html>

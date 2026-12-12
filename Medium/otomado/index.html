@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172624">
+  <title>音窓</title>
+  <link rel="stylesheet" href="./styles/app.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#screen">本文へ移動</a>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>音窓</span>
+      </div>
+      <nav class="app-nav" aria-label="画面切り替え">
+        <button type="button" data-view="recordings" aria-current="page" disabled>録音棚</button>
+        <button type="button" data-view="cards" disabled>音のカード棚</button>
+        <button type="button" data-view="walks" disabled>散歩の編集</button>
+      </nav>
+    </div>
+  </header>
+  <main class="app-main">
+    <div id="app-status" role="status"></div>
+    <div id="app-error" role="alert"></div>
+    <button id="retry-storage" type="button" hidden>保存機能を再接続</button>
+    <section id="screen" aria-labelledby="screen-title" aria-busy="true" tabindex="-1">
+      <h1 id="screen-title">録音棚</h1>
+      <p>保存データを確認しています。</p>
+    </section>
+    <noscript><p>音窓を使うには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+  </main>
+</body>
+</html>

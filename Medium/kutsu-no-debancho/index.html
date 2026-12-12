@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192d26">
+  <title>靴の出番帳</title>
+  <link rel="stylesheet" href="./styles/app.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 15c0-2 1-4 2-6l3 1 3-3 4 5 5 2c1.3.5 2 1.4 2 3v1H3zM3 15h19M11 9l-2 2m4-1-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>靴の出番帳</span>
+    </div>
+    <nav class="navigation" aria-label="メインメニュー">
+      <button type="button" data-screen="closet" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM3 5h18v4H3zM9 13h6"/></svg>
+        <span>靴箱</span>
+      </button>
+      <button type="button" data-screen="care">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.4 4.6 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.6-6.4 6-11zM9 14a3 3 0 0 0 3 3"/></svg>
+        <span>手入れ記録</span>
+      </button>
+      <button type="button" data-screen="calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 4v4m8-4v4m-7 6h1m4 0h1m-6 3h1"/></svg>
+        <span>出番カレンダー</span>
+      </button>
+      <button type="button" data-screen="repairs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6a5 5 0 0 1 6-2l-3 3 1 2 2 1 3-3a5 5 0 0 1-6 6l-7 7a2.1 2.1 0 0 1-3-3l7-7a5 5 0 0 1 0-4z"/></svg>
+        <span>修理ノート</span>
+      </button>
+    </nav>
+    <div class="storage-note"><span aria-hidden="true"></span>データはブラウザ内に保存</div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="workspace">
+      <header class="screen-header">
+        <button id="return-button" class="secondary-button" type="button" hidden>前の画面へ戻る</button>
+        <div class="heading-row">
+          <div>
+            <h1 id="screen-heading" tabindex="-1">靴箱</h1>
+            <p id="screen-intro">持っている靴と、今日履ける靴をひと目で。</p>
+          </div>
+          <time id="today" class="today"></time>
+        </div>
+      </header>
+      <div id="notification" class="notification" role="status" aria-atomic="true"></div>
+      <div id="error-notification" class="notification error" role="alert" aria-atomic="true"></div>
+      <section class="load-error" id="load-error" hidden>
+        <p id="load-error-message" role="alert"></p>
+        <button class="secondary-button" id="retry-load" type="button">読み込みを再試行</button>
+      </section>
+      <div id="screen-content"><p class="loading" role="status">読み込んでいます…</p></div>
+      <noscript><p class="load-error">靴の出番帳を使うには JavaScript を有効にしてください。</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

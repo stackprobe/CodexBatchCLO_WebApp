@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f4">
+  <title>家具おさまりチェック</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-icon" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>家具おさまりチェック</h1>
+        <p>家具を置く前に、寸法と余白を確認。</p>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="card settings" aria-labelledby="room-title">
+        <h2 id="room-title"><span class="section-icon room-icon" aria-hidden="true"></span>設置範囲</h2>
+        <p class="section-description">家具を置くスペースの寸法を入力します。</p>
+        <form id="room-form" novalidate>
+          <div class="fields">
+            <label>幅 <span class="unit-label">cm</span><input id="room-width" type="text" inputmode="decimal" value="120" autocomplete="off" aria-describedby="room-width-error"><span class="field-error" id="room-width-error"></span></label>
+            <label>奥行き <span class="unit-label">cm</span><input id="room-depth" type="text" inputmode="decimal" value="90" autocomplete="off" aria-describedby="room-depth-error"><span class="field-error" id="room-depth-error"></span></label>
+          </div>
+          <button class="primary full" type="submit">範囲を設定</button>
+        </form>
+        <p id="room-current" class="form-note" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="card settings" aria-labelledby="furniture-title">
+        <h2 id="furniture-title"><span class="section-icon furniture-icon" aria-hidden="true"></span>家具一覧 <span id="count" class="count">0 点</span></h2>
+        <form id="add-form" novalidate>
+          <fieldset id="add-fields" disabled>
+            <label>家具名 <span class="optional">任意</span><input id="add-name" type="text" placeholder="例：棚" autocomplete="off"></label>
+            <div class="fields">
+              <label>幅 <span class="unit-label">cm</span><input id="add-width" type="text" inputmode="decimal" placeholder="80" autocomplete="off" aria-describedby="add-width-error"><span class="field-error" id="add-width-error"></span></label>
+              <label>奥行き <span class="unit-label">cm</span><input id="add-depth" type="text" inputmode="decimal" placeholder="100" autocomplete="off" aria-describedby="add-depth-error"><span class="field-error" id="add-depth-error"></span></label>
+            </div>
+            <button class="secondary full" type="submit"><span aria-hidden="true">＋</span> 家具を追加</button>
+          </fieldset>
+        </form>
+        <p id="add-note" class="form-note">設置範囲を設定すると家具を追加できます。</p>
+        <ul id="furniture-list" class="furniture-list" aria-label="登録した家具" hidden></ul>
+        <div id="list-actions" class="list-actions" hidden>
+          <button type="button" id="edit-toggle" class="secondary" aria-expanded="false" aria-controls="edit-form">編集</button>
+          <button type="button" id="delete" class="danger">削除</button>
+        </div>
+        <form id="edit-form" class="edit-form" novalidate hidden>
+          <label>家具名<input id="edit-name" type="text" autocomplete="off"></label>
+          <div class="fields">
+            <label>幅 <span class="unit-label">cm</span><input id="edit-width" type="text" inputmode="decimal" autocomplete="off" aria-describedby="edit-width-error"><span class="field-error" id="edit-width-error"></span></label>
+            <label>奥行き <span class="unit-label">cm</span><input id="edit-depth" type="text" inputmode="decimal" autocomplete="off" aria-describedby="edit-depth-error"><span class="field-error" id="edit-depth-error"></span></label>
+          </div>
+          <div class="list-actions">
+            <button type="submit" class="primary">変更を保存</button>
+            <button type="button" id="edit-cancel" class="secondary">キャンセル</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+
+    <div class="main-column">
+      <section class="card plan-card" aria-labelledby="plan-title">
+        <div class="plan-header">
+          <div>
+            <h2 id="plan-title"><span class="section-icon plan-icon" aria-hidden="true"></span>配置図</h2>
+            <p class="section-description">家具をドラッグして位置を調整できます。</p>
+          </div>
+          <button id="rotate" class="secondary rotate" type="button" disabled><span aria-hidden="true">↻</span> 90°回転</button>
+        </div>
+        <div class="board" id="board">
+          <div id="room-shape" class="room-shape" hidden></div>
+          <div id="axis-width" class="axis-width" hidden></div>
+          <div id="axis-depth" class="axis-depth" hidden></div>
+          <div id="back-label" class="direction back">奥</div>
+          <div id="front-label" class="direction front">手前</div>
+          <div id="furniture-layer" class="furniture-layer"></div>
+          <div id="empty-plan" class="empty-plan">
+            <div class="empty-icon" aria-hidden="true"><span></span></div>
+            <strong id="empty-title">設置範囲を設定してください</strong>
+            <span id="empty-detail">幅と奥行きを入力すると、ここに配置図が表示されます。</span>
+          </div>
+        </div>
+        <div class="plan-footer">
+          <div class="legend" aria-label="図の凡例">
+            <span><i class="legend-area" aria-hidden="true"></i>設置範囲</span>
+            <span><i class="legend-furniture" aria-hidden="true"></i>家具</span>
+            <span><i class="legend-issue" aria-hidden="true"></i>問題あり</span>
+          </div>
+          <span class="top-view">上から見た図</span>
+        </div>
+        <form id="position-form" class="position-form" novalidate hidden>
+          <div><strong>家具の位置</strong><p>左奥を 0 cm とします。</p></div>
+          <div class="fields">
+            <label>右方向 <span class="unit-label">cm</span><input id="position-x" type="text" inputmode="text" autocomplete="off" aria-describedby="position-x-error"><span class="field-error" id="position-x-error"></span></label>
+            <label>手前方向 <span class="unit-label">cm</span><input id="position-y" type="text" inputmode="text" autocomplete="off" aria-describedby="position-y-error"><span class="field-error" id="position-y-error"></span></label>
+          </div>
+        </form>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title"><span class="section-icon check-icon" aria-hidden="true"></span>判定と余白</h2>
+        <div id="verdict" class="verdict" role="status"><span id="verdict-icon" aria-hidden="true">i</span><strong id="verdict-text">家具を追加してください</strong></div>
+        <ul id="issues" class="issues" aria-label="配置の問題" hidden></ul>
+        <div class="margin-header"><h3>四辺の余白</h3><span id="margin-selection">家具を選択すると表示されます</span></div>
+        <dl class="margins">
+          <div><dt>左</dt><dd id="margin-left">—</dd></div>
+          <div><dt>右</dt><dd id="margin-right">—</dd></div>
+          <div><dt>奥</dt><dd id="margin-back">—</dd></div>
+          <div><dt>手前</dt><dd id="margin-front">—</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

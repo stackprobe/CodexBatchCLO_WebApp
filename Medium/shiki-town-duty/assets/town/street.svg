@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410">
+  <defs>
+    <pattern id="paving" width="62" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-22)">
+      <path d="M0 0H62M31 0V11M0 11H62M0 11V22" fill="none" stroke="#aa8d72" opacity=".24"/>
+    </pattern>
+    <g id="house">
+      <path d="M0 61V3H62V61" fill="#e8cdb3"/>
+      <path d="M-7 7 31-16 69 7Z" fill="#ae806c"/>
+      <path d="M11 22h12v17H11zm28 0h12v17H39z" fill="#f7e4bd"/>
+    </g>
+    <g id="bag" stroke="#705954" stroke-width="2" stroke-linejoin="round">
+      <path d="m11 8-3-7 9 1-2 6c13 7 15 24 7 27-5 2-17 1-20-3-5-5 0-18 9-24Z" fill="#938780"/>
+      <path d="m10 8 6 1" fill="none"/>
+    </g>
+    <g id="tree">
+      <ellipse cy="4" rx="67" ry="11" fill="#685d42" opacity=".12"/>
+      <path d="M-8 3-5-65-34-90-29-98-4-79 1-119h9L7-68l26-29 7 6L9-51l5 54Z" fill="#795840"/>
+      <g fill="var(--tree-light, #efa7aa)">
+        <circle cx="-36" cy="-96" r="29"/><circle cx="-15" cy="-126" r="33"/>
+        <circle cx="27" cy="-117" r="34"/><circle cx="47" cy="-89" r="24"/>
+      </g>
+      <path d="M-63-90q11-17 26-11 4-22 22-26 21-7 33 12 27-7 34 15 17 4 17 19-3 23-27 22-17 13-32-1-20 15-38-1-23 3-35-16Z" fill="var(--tree-dark, #df828c)"/>
+      <path d="m-44-92 5 6m25-28 4 7m40 9 5 6m11 12 5 2m-57-9 6 3" stroke="var(--tree-accent, #ffdcce)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <symbol id="street" viewBox="0 0 960 410">
+    <path fill="var(--sky, #f3e7c6)" d="M0 0h960v410H0z"/>
+    <circle cx="757" cy="69" r="32" fill="var(--sun, #fbd196)"/>
+    <g fill="#fff9ec" opacity=".74">
+      <path d="M58 78h157q-7-9-23-10-5-19-30-18-11-16-33-9-14 3-20 16-27-6-34 13-12 1-17 8Z"/>
+      <path d="M482 88h112q-6-9-23-8-7-19-28-13-18-10-32 7-19-4-29 14Z"/>
+      <path d="M812 106h110q-6-5-18-5-8-22-33-14-16-9-29 8-17-1-30 11Z"/>
+    </g>
+    <path d="M0 168q72-87 171-43t152 10q84-59 186-11 100 50 168 18 116-59 283-18v147H0Z" fill="var(--hill, #c0c9a0)"/>
+    <path d="M0 177q143-48 260 4 104 40 232-8 99-35 190 14 87 45 278-12v107H0Z" fill="var(--hill-front, #9fac81)"/>
+    <g opacity=".9">
+      <use href="#house" x="12" y="175"/><use href="#house" x="65" y="180"/>
+      <use href="#house" x="350" y="157"/><use href="#house" x="546" y="167"/>
+      <use href="#house" x="591" y="184"/><use href="#house" x="910" y="178"/>
+    </g>
+    <path d="M0 234h960v176H0Z" fill="var(--ground, #dcc098)"/>
+    <path d="M0 315q318-20 960 7v88H0Z" fill="var(--road, #e8cfaa)"/>
+    <path d="M0 315q318-20 960 7v88H0Z" fill="url(#paving)"/>
+    <path d="M0 316q318-20 960 7" fill="none" stroke="#8c755c" stroke-opacity=".45" stroke-width="3"/>
+    <g stroke="#8b6450" stroke-width="3" stroke-linejoin="round">
+      <path d="M90 159h214v122H90Z" fill="#f6ddae"/>
+      <path d="M76 161 101 118h191l29 43Z" fill="#995f50"/>
+      <path d="m92 151 17-25h176l17 25Z" fill="#bd7d64" stroke="none"/>
+      <path d="M110 185h79v72h-79z" fill="#72948a"/>
+      <path d="M149 185v72m-39-34h79" fill="none" stroke="#f5e8c6"/>
+      <path d="M243 194h42v85h-42Z" fill="#ae795d"/>
+      <path d="M250 203h28v35h-28Z" fill="#d9dfbd"/>
+      <path d="M90 182h142l-12 23H77Z" fill="#f1d2a8"/>
+      <path d="M108 183h20l-10 21H97Zm43 0h20l-10 21h-21zm43 0h20l-10 21h-21Z" fill="#b97358" stroke="none"/>
+      <path d="M105 252h95v10h-95Z" fill="#bc8b61"/>
+      <path d="M111 262h83v18h-83Z" fill="#a97b57"/>
+      <path d="M328 247h49v35h-49zm-4 0v-7h57v7Z" fill="#74866b"/>
+      <path d="M337 255v20m11-20v20m11-20v20m11-20v20" stroke="#afbd90" stroke-width="2"/>
+      <path d="M400 151h136v123H400Z" fill="#f5ddb4"/>
+      <path d="m390 152 19-28h119l19 28Z" fill="#617c6d"/>
+      <path d="M418 159h98v24h-98Z" fill="#e7bf8d"/>
+      <path d="M413 193h108v65H413Z" fill="#9b6b4a"/>
+      <path d="M422 201h90v47h-90Z" fill="#cda980"/>
+    </g>
+    <g fill="#6b5141" font-family="sans-serif" text-anchor="middle" font-weight="bold">
+      <text x="194" y="145" font-size="15" fill="#fff1d7" letter-spacing="3">八百屋</text>
+      <text x="467" y="176" font-size="12" letter-spacing="2">町内掲示板</text>
+    </g>
+    <g fill="var(--produce, #d57b72)" stroke="#8b6450" stroke-width="1.1">
+      <circle cx="119" cy="250" r="5"/><circle cx="129" cy="247" r="6"/><circle cx="138" cy="250" r="5"/>
+      <circle cx="157" cy="251" r="5"/><circle cx="168" cy="247" r="6"/><circle cx="180" cy="250" r="5"/>
+    </g>
+    <path d="M624 288q52-59 164-64 90-4 172 51v56q-122-27-336-12Z" fill="var(--park, #b6c295)"/>
+    <path d="M696 316q34-28 128-39l45 17q-68 9-91 27Z" fill="var(--road, #e8cfaa)"/>
+    <use href="#tree" x="877" y="260"/>
+    <use href="#tree" transform="translate(680 264) scale(.73)"/>
+    <g stroke="#88664d" stroke-width="3" stroke-linejoin="round">
+      <path d="M780 265v17m59-17v17" fill="none"/>
+      <path d="M777 248h65v16h-65zm-4 17h73v6h-73Z" fill="#b98257"/>
+      <path d="M645 297q23-22 64 0v12h-64Z" fill="#9d7255"/>
+    </g>
+    <path d="M648 297q24-18 58 0Z" fill="#705e45"/>
+    <path d="M0 377q94-3 146 3m420-8q65-2 111 1m131 8q81 1 152 6" fill="none" stroke="#fff1d6" stroke-width="3" opacity=".62"/>
+  </symbol>
+  <symbol id="spring" viewBox="0 0 960 410">
+    <g fill="#dd8793">
+      <ellipse cx="633" cy="203" rx="4" ry="2" transform="rotate(-32 633 203)"/>
+      <ellipse cx="740" cy="194" rx="5" ry="2" transform="rotate(22 740 194)"/>
+      <ellipse cx="801" cy="176" rx="4" ry="2" transform="rotate(-35 801 176)"/>
+      <ellipse cx="925" cy="223" rx="5" ry="2" transform="rotate(28 925 223)"/>
+      <ellipse cx="840" cy="299" rx="5" ry="2" transform="rotate(22 840 299)"/>
+    </g>
+  </symbol>
+  <symbol id="summer" viewBox="0 0 960 410">
+    <path d="M201 251h7v-11h-7Zm12 0h7v-11h-7Z" fill="#87b8bd" stroke="#567e83" stroke-width="1"/>
+    <path d="M201 240h7m5 0h7" stroke="#ecf2e1" stroke-width="2"/>
+  </symbol>
+  <symbol id="autumn" viewBox="0 0 960 410">
+    <path d="m635 210 9 1-6 7Zm103 30 10-4-3 10Zm63-28 10 3-9 6Zm115 27 10 3-8 5Zm-88 70 7-5 5 5Z" fill="#b96343"/>
+    <path d="M199 252q-1-11 8-11 10 0 9 11Z" fill="#d29548" stroke="#94623f"/>
+    <path d="M207 242v-5m-4 7-1 7m8-7 1 7" stroke="#94623f"/>
+  </symbol>
+  <symbol id="winter" viewBox="0 0 960 410">
+    <path d="M101 118h191l7 10q-13 2-22-1-13 4-22 0-19 2-33-1-17 3-30 0-11 4-26 1-17 3-36-1-10 3-17 0l-18 2Zm308 6h119l7 10q-12 4-25 0-17 2-31-1-12 5-29 0-15 3-25 0-10 3-22 1Z" fill="#f5f3e8"/>
+    <path d="M604 302q12-8 29-3l-6 5Zm217-11q15-7 28 1l-4 3Zm60 22q27-4 38 6l-20 2Z" fill="#faf7ef"/>
+  </symbol>
+  <symbol id="flowers" viewBox="0 0 960 410">
+    <path d="M659 296v-12m13 9v-16m16 16v-14m10 17v-9" stroke="#668653" stroke-width="2"/>
+    <path d="M659 282h.1m13-7h.1m16 3h.1m10 7h.1" stroke="var(--flowers, #e68d92)" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="leaves" viewBox="0 0 960 410">
+    <path d="M646 296q5-14 15-11 8-10 15-3 8-7 17 2 10-2 16 12Z" fill="#b78951"/>
+    <path d="m650 292 9-4 6 3 8-7 6 7 8-5 7 5 7-1m-20 12 6 2" fill="none" stroke="#825b3e" stroke-width="2"/>
+  </symbol>
+  <symbol id="bags" viewBox="0 0 960 410">
+    <use href="#bag" x="307" y="269"/>
+    <use href="#bag" transform="translate(332 283) scale(.86)"/>
+    <use href="#bag" transform="translate(350 267) scale(1.13)"/>
+  </symbol>
+  <symbol id="branches" viewBox="0 0 960 410">
+    <path d="m703 311 67-16m-42 10-12-10m33 5 20 5m-46 10 43 2m-18-1 8-7" fill="none" stroke="#775544" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="water" viewBox="0 0 960 410">
+    <path d="M479 207h24v32h-24Z" fill="#bbdfe2" transform="rotate(4 491 223)"/>
+    <path d="M491 213q-13 14 0 17 13-3 0-17Z" fill="#4a8798"/>
+  </symbol>
+  <symbol id="correction" viewBox="0 0 960 410">
+    <path d="m480 231 23 2-1 12-23-2Z" fill="#f5c16e"/>
+    <path d="m484 237 13 1" stroke="#936a48" stroke-width="2"/>
+  </symbol>
+</svg>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>会議前の論点はめこみ</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>論点はめこみ</div>
+      <span class="local"><i aria-hidden="true"></i>ブラウザ内で作業</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">会議前の<br class="mobile-break">論点はめこみ<span aria-hidden="true">.</span></h1>
+        <p>みんなの疑問や懸念を集めて、<br class="mobile-break">限られた時間で決める順番を整理しましょう。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit"></div><span class="twinkle one">✦</span><span class="twinkle two">✧</span><span class="twinkle three">✦</span>
+        <div class="art-paper">
+          <div class="art-holes"><b></b><b></b></div>
+          <div class="art-line"><span>✓</span><i></i><em></em></div>
+          <div class="art-line"><span>✓</span><i></i><em></em></div>
+          <div class="art-line"><span></span><i></i><em></em></div>
+        </div>
+        <div class="art-clock"><i></i></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="inputs">
+        <section class="panel settings" aria-labelledby="settings-title">
+          <div class="section-title"><span class="section-icon icon-clock" aria-hidden="true"></span><h2 id="settings-title">会議設定</h2></div>
+          <label for="limit">制限時間</label>
+          <div class="unit-field limit-field"><input id="limit" type="text" inputmode="numeric" pattern="[0-9]+" aria-describedby="limit-error" required><span>分</span></div>
+          <p id="limit-error" class="error" hidden></p>
+          <div class="time-stats" aria-live="polite">
+            <div><span>割り当て時間</span><strong id="allocated"></strong></div>
+            <div><span id="remaining-label">残り時間</span><strong id="remaining"></strong></div>
+          </div>
+          <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+          <p id="unset-summary" class="time-warning" hidden></p>
+        </section>
+
+        <section class="panel memo-panel" aria-labelledby="memos-title">
+          <div class="section-title"><span class="section-icon icon-memo" aria-hidden="true"></span><h2 id="memos-title">参加者メモ</h2></div>
+          <p class="section-description">参加者ごとに入力します。1行が1件の論点になります。</p>
+          <form id="memo-form" novalidate>
+            <label for="person">参加者名</label>
+            <input id="person" placeholder="例：山田" aria-describedby="person-error" required>
+            <p class="error" id="person-error" hidden></p>
+            <label for="memo">メモ</label>
+            <textarea id="memo" rows="4" placeholder="例：雨天時の場所&#10;販売品の決定" aria-describedby="memo-error" required></textarea>
+            <p class="error" id="memo-error" hidden></p>
+            <div class="form-actions">
+              <button class="button primary" id="memo-submit" type="submit"><span aria-hidden="true">＋</span> 追加</button>
+              <button class="button secondary" id="memo-cancel" type="button" hidden>キャンセル</button>
+            </div>
+          </form>
+          <div class="memo-list-heading"><h3>取り込み済み</h3><span id="memo-count" class="count">0件</span></div>
+          <div id="memo-list"></div>
+          <p id="memo-status" class="status" role="status"></p>
+        </section>
+      </div>
+
+      <section class="panel topics" aria-labelledby="topics-title">
+        <div class="section-title"><span class="section-icon icon-cards" aria-hidden="true"></span><h2 id="topics-title">論点カード</h2></div>
+        <p class="section-description">論点を振り分けて、決めたいことと時間を設定しましょう。</p>
+        <div class="board-tools">
+          <p>同じ話題のカードを選んで統合できます。</p>
+          <button class="button secondary merge-button" type="button" id="merge-start" aria-expanded="false" aria-controls="merge-form" disabled><span aria-hidden="true">⊞</span> まとめる</button>
+        </div>
+        <form id="merge-form" class="merge-form" hidden>
+          <label for="merge-keep">残すカード</label>
+          <select id="merge-keep" required></select>
+          <div class="form-actions">
+            <button type="submit" class="button primary">統合する</button>
+            <button type="button" class="button secondary" id="merge-cancel">キャンセル</button>
+          </div>
+        </form>
+        <p id="board-status" class="status" role="status"></p>
+        <div id="lanes"></div>
+      </section>
+    </div>
+
+    <section class="panel export" aria-labelledby="export-title">
+      <div>
+        <div class="section-title"><span class="section-icon icon-export" aria-hidden="true"></span><h2 id="export-title">準備メモ</h2></div>
+        <p class="section-description">作業を保存したり、会議で共有するテキストをコピーしたりできます。</p>
+      </div>
+      <div class="export-side">
+        <div class="export-actions">
+          <button class="button secondary" type="button" id="save">ブラウザに保存</button>
+          <button class="button primary" type="button" id="copy">準備メモをコピー</button>
+        </div>
+        <p id="export-status" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中規模 Web アプリ一覧</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, "Yu Gothic UI", sans-serif;
+      line-height: 1.65;
+      background: #f7f9fc;
+      color: #17283e;
+      --accent: #1d4d88;
+      --muted: #41536b;
+      --line: #d7e1ed;
+    }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(1.65rem, 5vw, 2.4rem); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: 1rem 0; border-top: 1px solid var(--line); }
+    li:last-child { border-bottom: 1px solid var(--line); }
+    a { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    p { margin: .3rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #162132; color: #f2f6fc; --accent: #a9d3ff; --muted: #c3d1e3; --line: #41536b; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>中規模 Web アプリ一覧</h1>
+    <p id="status" role="status" hidden></p>
+    <noscript>一覧を表示するには JavaScript を有効にしてください。</noscript>
+    <ul id="applications" aria-label="アプリ一覧" role="list"></ul>
+  </main>
+  <script src="./application-list.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const list = document.getElementById("applications");
+      const status = document.getElementById("status");
+      if (!Array.isArray(window.applicationList)) {
+        status.textContent = "アプリの一覧を読み込めませんでした。";
+        status.hidden = false;
+        return;
+      }
+      for (const app of window.applicationList) {
+        if (!app || typeof app.path !== "string" || !/^[a-z0-9-]+\/index\.html$/i.test(app.path)) continue;
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        const description = document.createElement("p");
+        link.href = app.path;
+        link.textContent = app.name;
+        description.textContent = app.description;
+        row.append(link, description);
+        list.append(row);
+      }
+      if (!list.childElementCount) {
+        status.textContent = "公開済みのアプリはありません。";
+        status.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

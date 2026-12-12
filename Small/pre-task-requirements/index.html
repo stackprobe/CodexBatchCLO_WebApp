@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17233b">
+  <title>着手前の要件メモ</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><span class="icon icon-note"></span></span>
+        <div><p class="brand-name">着手前の要件メモ</p><p class="brand-caption">作業準備ツール</p></div>
+      </div>
+      <nav aria-label="メインメニュー">
+        <button class="nav-item" id="home" type="button"><span class="icon icon-list" aria-hidden="true"></span>作業一覧</button>
+      </nav>
+      <div class="sidebar-footer"><span class="icon icon-device" aria-hidden="true"></span>データはこのブラウザに保存</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="topbar-inner" id="breadcrumb"></div></header>
+      <main id="screen" class="main" aria-labelledby="page-title"></main>
+    </div>
+  </div>
+  <template id="empty-tasks">
+    <section class="empty panel" aria-labelledby="empty-title">
+      <div class="illustration" aria-hidden="true">
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <span class="spark spark-one"></span><span class="spark spark-two"></span><span class="spark spark-three"></span>
+        <div class="paper paper-back"></div>
+        <div class="paper paper-front">
+          <div class="paper-heading"></div>
+          <div class="paper-row"><i></i><b></b></div>
+          <div class="paper-row"><i></i><b></b></div>
+          <div class="paper-row"><i></i><b></b></div>
+        </div>
+        <span class="illustration-check">✓</span>
+      </div>
+      <h2 id="empty-title">まだ作業がありません</h2>
+      <p>最初の作業を作成して、着手前に確認したいことをまとめましょう。</p>
+      <button type="button" class="button primary" data-action="new"><span class="plus" aria-hidden="true">+</span>新しい作業</button>
+    </section>
+  </template>
+</body>
+</html>

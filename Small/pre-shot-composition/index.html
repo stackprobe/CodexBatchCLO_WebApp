@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151423">
+  <title>シャッター前の構図点検</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand"><span class="viewfinder" aria-hidden="true"></span>構図ノート</span>
+      <span class="topbar-label"><span aria-hidden="true"></span> 撮影候補リスト</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <h1 id="page-title">シャッター前の<br>構図点検</h1>
+        <p>主役の位置や光の向きをメモして、<br class="hero-break">撮影現場でさっと見返そう。</p>
+        <button class="button primary" id="add" type="button"><span class="plus" aria-hidden="true"></span>候補を追加</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame">
+          <div class="art-cross cross-top"></div><div class="art-cross cross-bottom"></div>
+          <div class="art-grid"><span class="art-focus"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <p id="list-error" class="error" role="alert" hidden></p>
+    <div class="list-heading">
+      <h2>撮影候補</h2><p id="progress"></p>
+    </div>
+    <section class="group" aria-labelledby="wanted-title">
+      <div class="group-heading">
+        <h3 id="wanted-title"><span class="state-icon wanted-icon" aria-hidden="true"></span>撮りたい</h3>
+        <span class="count" id="wanted-count"></span>
+      </div>
+      <div id="wanted" class="cards"></div>
+      <div id="empty" class="empty">
+        <span class="empty-icon" aria-hidden="true"><span class="viewfinder"></span></span>
+        <p>撮影候補はまだありません</p>
+        <button type="button" class="text-button" id="empty-add"><span class="plus" aria-hidden="true"></span>候補を追加</button>
+      </div>
+    </section>
+    <section class="group" aria-labelledby="taken-title">
+      <div class="group-heading">
+        <h3 id="taken-title"><span class="state-icon taken-icon" aria-hidden="true"></span>撮影済み</h3>
+        <span class="count" id="taken-count"></span>
+      </div>
+      <div id="taken" class="cards"></div>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="candidate-form">
+      <div class="dialog-header">
+        <h2 id="editor-title"></h2>
+        <button class="close-button" type="button" id="close" aria-label="閉じる">×</button>
+      </div>
+      <div class="form-body">
+        <div class="fields">
+          <label for="subject">主役 <span class="required">必須</span></label>
+          <input type="text" id="subject" name="subject" placeholder="例：窓辺の花瓶" required autofocus>
+          <fieldset>
+            <legend>画面の向き</legend>
+            <div class="orientations">
+              <label><input type="radio" name="orientation" value="portrait" checked><span><i class="orientation-icon vertical" aria-hidden="true"></i>縦長</span></label>
+              <label><input type="radio" name="orientation" value="landscape"><span><i class="orientation-icon horizontal" aria-hidden="true"></i>横長</span></label>
+            </div>
+          </fieldset>
+          <label for="light">光の向き</label>
+          <input type="text" id="light" name="light" placeholder="例：左から">
+          <label for="background">背景に入れたいもの</label>
+          <input type="text" id="background" name="background" placeholder="例：白い壁">
+        </div>
+        <div class="composition">
+          <h3>主役の位置</h3>
+          <p id="preview-help">枠内をタップすると印が付きます。<span class="visually-hidden">キーボードでは Enter またはスペースで中央に印を付け、矢印キーで移動できます。</span></p>
+          <div class="preview-stage">
+            <button type="button" id="preview" class="frame portrait" aria-label="構図プレビューで主役の位置を指定" aria-describedby="preview-help">
+              <span class="marker" hidden></span>
+            </button>
+          </div>
+          <div class="position-row">
+            <span id="position-status" aria-live="polite">未指定</span>
+            <button type="button" id="clear-position" class="text-button" disabled>位置を解除</button>
+          </div>
+        </div>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" id="cancel">キャンセル</button>
+        <button class="button primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="candidate-template">
+    <article class="card">
+      <div class="thumbnail">
+        <div class="frame"><span class="marker" hidden></span></div>
+      </div>
+      <div class="card-detail">
+        <h4></h4>
+        <dl>
+          <div><dt>画面の向き</dt><dd data-field="orientation"></dd></div>
+          <div><dt>光の向き</dt><dd data-field="light"></dd></div>
+          <div><dt>背景</dt><dd data-field="background"></dd></div>
+        </dl>
+      </div>
+      <div class="card-actions">
+        <button class="button secondary edit" type="button">編集</button>
+        <button class="button state-button" type="button"></button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7eb">
+  <title>葉っぱの買いもの待ち</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width wordmark"><span class="leaf" aria-hidden="true"></span> 葉っぱの買いもの待ち</div>
+  </header>
+  <main class="page-width">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>葉っぱの<br class="mobile-break">買いもの待ち</h1>
+        <p>気になる植物を見つけたら、ひと晩待ってみる。<br class="desktop-break">その間に、いま育てている鉢を観察しよう。</p>
+      </div>
+      <div class="botanical" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </header>
+
+    <div id="storage-error" class="storage-error" role="alert" hidden></div>
+    <div id="announcement" class="sr-only" role="status"></div>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <h2 id="form-title">購入候補を記録</h2>
+        <p>登録から24時間後に、購入するかを見直せます。</p>
+      </div>
+      <form id="candidate-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="plant">植物名</label>
+            <input id="plant" name="plant" placeholder="例：モンステラ" required aria-describedby="plant-error">
+            <small id="plant-error" class="field-error" hidden></small>
+          </div>
+          <div class="field">
+            <label for="price">価格（円）</label>
+            <input id="price" name="price" inputmode="numeric" placeholder="例：2500" required aria-describedby="price-error">
+            <small id="price-error" class="field-error" hidden></small>
+          </div>
+          <div class="field reason-field">
+            <label for="reason">欲しくなった理由</label>
+            <textarea id="reason" name="reason" rows="2" placeholder="例：窓辺に置きたいと思ったから" required aria-describedby="reason-error"></textarea>
+            <small id="reason-error" class="field-error" hidden></small>
+          </div>
+        </div>
+        <button type="submit" class="button primary"><span aria-hidden="true">＋</span> 候補を登録</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="section-heading list-heading">
+        <h2 id="list-title">購入候補一覧</h2>
+        <span id="candidate-count" class="count"></span>
+      </div>
+      <div id="candidate-list" class="candidate-list"></div>
+      <template id="candidate-template">
+        <article class="candidate">
+          <div class="candidate-heading">
+            <h3 class="candidate-name"></h3>
+            <span class="badge candidate-status"></span>
+          </div>
+          <p class="candidate-price"></p>
+          <p class="candidate-reason"></p>
+          <dl class="candidate-dates">
+            <div><dt>見直し日時</dt><dd><time class="review-time"></time></dd></div>
+            <div class="decision-date" hidden><dt>判断日時</dt><dd><time class="decision-time"></time></dd></div>
+          </dl>
+          <div class="candidate-actions">
+            <button type="button" class="button primary buy">購入</button>
+            <button type="button" class="button secondary skip">見送り</button>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section class="panel calendar-panel" aria-labelledby="calendar-title">
+      <div class="calendar-heading">
+        <div class="section-heading">
+          <h2 id="calendar-title">観察カレンダー</h2>
+          <p>手元の鉢を観察した日に、葉っぱの印をつけましょう。</p>
+        </div>
+        <button type="button" id="record-today" class="button primary"><span class="leaf" aria-hidden="true"></span> 今日の観察を記録</button>
+        <button type="button" id="undo-today" class="button secondary" hidden>今日の記録を取り消す</button>
+      </div>
+      <div class="calendar">
+        <nav class="month-controls" aria-label="表示する月">
+          <button type="button" id="previous-month" class="button secondary"><span aria-hidden="true">‹</span> 前の月</button>
+          <h3 id="month-title" aria-live="polite"></h3>
+          <button type="button" id="next-month" class="button secondary">次の月 <span aria-hidden="true">›</span></button>
+        </nav>
+        <table aria-labelledby="month-title">
+          <thead>
+            <tr><th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th></tr>
+          </thead>
+          <tbody id="calendar-days"></tbody>
+        </table>
+        <p class="calendar-key"><span class="leaf" aria-hidden="true"></span> 観察済み</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

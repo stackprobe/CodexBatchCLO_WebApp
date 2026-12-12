@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>玄関ラストメモ</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <span class="brand-icon" aria-hidden="true"><i></i></span>
+      <span>玄関ラストメモ</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>出発前に、<br>ひと確認。</h1>
+        <p>持ち物や用事をメモして、外出前にチェック。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div>
+        <div class="door"><div class="door-window"></div><div class="door-knob"></div></div>
+        <div class="door-step"></div>
+        <div class="art-note"><i></i><i></i><i></i></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
+      </div>
+    </div>
+
+    <p class="notice error" id="storage-notice" role="alert" hidden></p>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <div class="section-title">
+        <span class="section-icon add-icon" aria-hidden="true"></span>
+        <h2 id="add-heading">メモを追加</h2>
+      </div>
+      <form id="memo-form" novalidate>
+        <div class="field">
+          <label for="memo-text">持ち物・用事</label>
+          <input id="memo-text" type="text" placeholder="例：傘を持つ" aria-describedby="memo-error">
+          <p class="error" id="memo-error" hidden></p>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="memo-target">対象</label>
+            <div class="select-wrap"><select id="memo-target"></select></div>
+          </div>
+          <div class="field" id="destination-field" hidden>
+            <label for="destination-name">外出先の名前</label>
+            <input id="destination-name" type="text" placeholder="例：郵便局" aria-describedby="destination-error">
+            <p class="error" id="destination-error" hidden></p>
+          </div>
+          <button type="submit" class="submit-button"><span aria-hidden="true">＋</span> 追加</button>
+        </div>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel checklist-panel" aria-labelledby="check-heading">
+      <div class="section-title">
+        <span class="section-icon check-icon" aria-hidden="true"></span>
+        <h2 id="check-heading">出発前チェック</h2>
+      </div>
+      <div class="field">
+        <label for="check-target">確認する外出先</label>
+        <div class="select-wrap"><select id="check-target"></select></div>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true"></span>
+        <p>確認するメモはありません</p>
+      </div>
+      <ul class="memo-list" id="memo-list" hidden></ul>
+      <p class="status" id="check-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

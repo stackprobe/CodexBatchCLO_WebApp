@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192c26">
+  <title>宇宙飛行士の献立点検</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <div class="mission"><span class="mission-mark" aria-hidden="true"></span>備蓄キッチン</div>
+        <h1>宇宙飛行士の<br class="phone-break">献立点検</h1>
+        <p>余り物や備蓄食品を使う前に、<br class="phone-break">食材の残り・不足・調理時間を確認。</p>
+      </div>
+      <div class="orbit-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <div class="planet"></div><div class="planet-ring"></div>
+        <span class="moon"></span><span class="star star-one">✦</span><span class="star star-two">+</span><span class="star star-three">✧</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <form id="meal-form" class="layout" novalidate>
+      <div class="inputs">
+        <section class="panel" aria-labelledby="stock-heading">
+          <div class="panel-heading">
+            <div class="section-icon" aria-hidden="true"><span class="box-icon"></span></div>
+            <div><h2 id="stock-heading">手持ちの食材</h2><p>余り物や入れ替え予定の備蓄食品を入力。</p></div>
+          </div>
+          <div id="stock-rows" class="rows"></div>
+          <button class="add" type="button" data-add="stock"><span aria-hidden="true">＋</span> 行を追加</button>
+        </section>
+
+        <section class="panel" aria-labelledby="recipe-heading">
+          <div class="panel-heading">
+            <div class="section-icon" aria-hidden="true"><span class="list-icon"></span></div>
+            <div><h2 id="recipe-heading">献立に必要な材料</h2><p>手持ちの食材と同じ名前・単位で入力。</p></div>
+          </div>
+          <div id="recipe-rows" class="rows"></div>
+          <p id="recipe-error" class="error" hidden></p>
+          <button class="add" type="button" data-add="recipe" aria-describedby="recipe-error"><span aria-hidden="true">＋</span> 行を追加</button>
+        </section>
+
+        <section class="panel" aria-labelledby="time-heading">
+          <div class="panel-heading">
+            <div class="section-icon" aria-hidden="true"><span class="clock-icon"></span></div>
+            <div><h2 id="time-heading">調理時間</h2><p>目安と上限を分単位で入力。</p></div>
+          </div>
+          <div class="time-fields">
+            <div class="field">
+              <label for="estimate">調理時間の目安</label>
+              <div class="number-with-unit"><input id="estimate" type="number" min="1" step="1" inputmode="numeric" placeholder="例 20" aria-describedby="estimate-error"><span aria-hidden="true">分</span></div>
+              <p class="error" id="estimate-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="limit">調理時間の上限</label>
+              <div class="number-with-unit"><input id="limit" type="number" min="1" step="1" inputmode="numeric" placeholder="例 30" aria-describedby="limit-error"><span aria-hidden="true">分</span></div>
+              <p class="error" id="limit-error" hidden></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="inspection" aria-labelledby="results-heading">
+        <div class="inspection-heading"><span class="signal" aria-hidden="true"></span><h2 id="results-heading">点検結果</h2></div>
+        <button class="inspect" type="submit">献立を点検 <span aria-hidden="true">→</span></button>
+        <p class="status" id="status" role="status">入力ができたら点検を実行してください。</p>
+        <div class="result-cards">
+          <div class="result-card"><h3><span class="result-symbol" aria-hidden="true">◒</span>使い残し</h3><div id="leftovers" class="result-value">—</div></div>
+          <div class="result-card"><h3><span class="result-symbol" aria-hidden="true">◇</span>不足</h3><div id="shortages" class="result-value">—</div></div>
+          <div class="result-card"><h3><span class="result-symbol" aria-hidden="true">◷</span>調理時間</h3><div id="timing" class="result-value">—</div></div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <template id="ingredient-template">
+    <fieldset class="ingredient-row">
+      <legend class="visually-hidden"></legend>
+      <div class="field name-field"><label data-label="name">食材名</label><input data-field="name" type="text" placeholder="例 にんじん"><p class="error" data-error="name" hidden></p></div>
+      <div class="field"><label data-label="amount"></label><input data-field="amount" type="number" step="any" inputmode="decimal"><p class="error" data-error="amount" hidden></p></div>
+      <div class="field"><label data-label="unit">単位</label><input data-field="unit" type="text" placeholder="例 g"><p class="error" data-error="unit" hidden></p></div>
+      <label class="use-up"><input type="checkbox" data-field="use-up"><span>使い切りたい</span></label>
+      <button class="remove" type="button" data-remove>削除</button>
+    </fieldset>
+  </template>
+</body>
+</html>

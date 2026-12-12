@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142f34">
+  <title>発車までの寄り道</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="masthead">
+    <div class="shell brand">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>発車までの寄り道</span>
+    </div>
+  </header>
+  <nav class="navigation" aria-label="メインメニュー">
+    <div class="shell navigation-items" id="navigation"></div>
+  </nav>
+  <main class="shell main" id="main" tabindex="-1">
+    <section class="notice" id="storage-notice" aria-label="保存についてのお知らせ" hidden>
+      <p id="storage-message" role="alert"></p>
+      <div class="button-row">
+        <button class="button button-secondary" id="reload" type="button">再読み込み</button>
+        <button class="button button-danger" id="reset" type="button" hidden>保存データを初期化</button>
+      </div>
+    </section>
+    <div id="screen"></div>
+    <noscript><p>このアプリを使うにはJavaScriptを有効にしてください。</p></noscript>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form class="dialog-content" method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="button-row dialog-actions">
+        <button class="button button-secondary" id="confirm-cancel" value="cancel" autofocus>取消</button>
+        <button class="button button-danger" id="confirm-accept" value="accept">確定</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module">
+    import { createApp } from './src/app.js';
+    createApp();
+  </script>
+</body>
+</html>

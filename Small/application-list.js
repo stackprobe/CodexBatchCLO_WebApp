@@ -7,6 +7,7 @@ window.applicationList = [
 	{"path":"neighborhood-notice-calendar/index.html","name":"町内おしらせカレンダー","description":"町内掲示板の行事や回収日を控え、次の予定と準備を確認できるカレンダー。"},
 	{"path":"office-gear-tracker/index.html","name":"備品どこ？","description":"職場の共用端末で、共有備品の貸出・返却を記録し、借りた人と返却予定を確認できるアプリ。"},
 	{"path":"plant-purchase-pause/index.html","name":"葉っぱの買いもの待ち","description":"観葉植物の購入を24時間保留し、手元の鉢を観察した日をカレンダーで可視化するアプリ。"},
+	{"path":"potluck-share-planner/index.html","name":"持ち寄り係","description":"持ち寄り会の料理や道具を分担し、重複や持参漏れを防ぐブラウザアプリ。"},
 	{"path":"pre-meeting-topic-fit/index.html","name":"会議前の論点はめこみ","description":"参加者の疑問や懸念をカードにまとめ、会議時間に収まるよう論点を並べる準備ツール。"},
 	{"path":"pre-shot-composition/index.html","name":"シャッター前の構図点検","description":"撮影前に主役の位置や光の向きをメモし、撮りたいカットを現地で確認するアプリ。"},
 	{"path":"pre-task-requirements/index.html","name":"着手前の要件メモ","description":"目的・成果物・制約を作業ごとに整理し、着手前に確認が残っている項目を見直すメモ。"},

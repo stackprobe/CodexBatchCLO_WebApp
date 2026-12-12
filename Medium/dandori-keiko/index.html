@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>段取り稽古</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/model.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/schedule.js"></script>
+  <script defer src="js/session.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/views/editor.js"></script>
+  <script defer src="js/views/rehearsal.js"></script>
+  <script defer src="js/views/review.js"></script>
+  <script defer src="js/views/day.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <p class="brand">段取り稽古</p>
+      <nav class="screen-nav" aria-label="画面切り替え">
+        <button type="button" data-screen="editor" disabled>進行表編集</button>
+        <button type="button" data-screen="rehearsal" disabled>通し稽古</button>
+        <button type="button" data-screen="review" disabled>振り返り</button>
+        <button type="button" data-screen="day" disabled>当日表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <section id="notice" class="notice" aria-label="保存と復元" hidden>
+      <p id="notice-message" role="alert"></p>
+      <button id="notice-action" type="button" class="button" hidden></button>
+    </section>
+    <p id="status" class="visually-hidden" role="status"></p>
+    <div id="screen">
+      <p>保存状態を読み込んでいます。</p>
+      <noscript><p>段取り稽古を利用するには JavaScript を有効にしてください。</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

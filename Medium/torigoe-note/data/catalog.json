@@ -1,0 +1,698 @@
+{
+  "environments": [
+    {
+      "environmentId": "park",
+      "name": "公園",
+      "displayOrder": 1
+    },
+    {
+      "environmentId": "woodland",
+      "name": "林・里山",
+      "displayOrder": 2
+    },
+    {
+      "environmentId": "waterside",
+      "name": "水辺",
+      "displayOrder": 3
+    }
+  ],
+  "birds": [
+    {
+      "birdId": "uguisu",
+      "name": "ウグイス",
+      "environmentIds": [
+        "woodland"
+      ],
+      "displayOrder": 1
+    },
+    {
+      "birdId": "suzume",
+      "name": "スズメ",
+      "environmentIds": [
+        "park",
+        "woodland"
+      ],
+      "displayOrder": 2
+    },
+    {
+      "birdId": "karugamo",
+      "name": "カルガモ",
+      "environmentIds": [
+        "park",
+        "waterside"
+      ],
+      "displayOrder": 3
+    }
+  ],
+  "clips": [
+    {
+      "clipId": "uguisu-song",
+      "birdId": "uguisu",
+      "callType": "song",
+      "audioPath": "assets/audio/uguisu-song.wav",
+      "durationSec": 7,
+      "features": {
+        "pitch": "varying",
+        "interval": "long",
+        "repetition": "repeated"
+      },
+      "vocalIntervals": [
+        {
+          "startSec": 0.35,
+          "endSec": 0.99
+        },
+        {
+          "startSec": 1.14,
+          "endSec": 1.41
+        },
+        {
+          "startSec": 1.48,
+          "endSec": 1.88
+        },
+        {
+          "startSec": 4.45,
+          "endSec": 5.09
+        },
+        {
+          "startSec": 5.24,
+          "endSec": 5.51
+        },
+        {
+          "startSec": 5.58,
+          "endSec": 5.98
+        }
+      ],
+      "phrases": [
+        {
+          "startSec": 0.35,
+          "endSec": 1.88
+        },
+        {
+          "startSec": 4.45,
+          "endSec": 5.98
+        }
+      ],
+      "pitchPoints": [
+        {
+          "timeSec": 0.37,
+          "level": 3
+        },
+        {
+          "timeSec": 0.667,
+          "level": 3
+        },
+        {
+          "timeSec": 0.965,
+          "level": 4
+        },
+        {
+          "timeSec": 1.16,
+          "level": 5
+        },
+        {
+          "timeSec": 1.385,
+          "level": 4
+        },
+        {
+          "timeSec": 1.5,
+          "level": 5
+        },
+        {
+          "timeSec": 1.677,
+          "level": 3
+        },
+        {
+          "timeSec": 1.855,
+          "level": 4
+        },
+        {
+          "timeSec": 4.47,
+          "level": 3
+        },
+        {
+          "timeSec": 4.767,
+          "level": 3
+        },
+        {
+          "timeSec": 5.065,
+          "level": 4
+        },
+        {
+          "timeSec": 5.26,
+          "level": 5
+        },
+        {
+          "timeSec": 5.485,
+          "level": 4
+        },
+        {
+          "timeSec": 5.6,
+          "level": 5
+        },
+        {
+          "timeSec": 5.777,
+          "level": 3
+        },
+        {
+          "timeSec": 5.955,
+          "level": 4
+        }
+      ],
+      "displayOrder": 1
+    },
+    {
+      "clipId": "uguisu-call",
+      "birdId": "uguisu",
+      "callType": "call",
+      "audioPath": "assets/audio/uguisu-call.wav",
+      "durationSec": 4.5,
+      "features": {
+        "pitch": "medium",
+        "interval": "close",
+        "repetition": "repeated"
+      },
+      "vocalIntervals": [
+        {
+          "startSec": 0.4,
+          "endSec": 0.54
+        },
+        {
+          "startSec": 0.62,
+          "endSec": 0.76
+        },
+        {
+          "startSec": 0.85,
+          "endSec": 0.99
+        },
+        {
+          "startSec": 2.12,
+          "endSec": 2.26
+        },
+        {
+          "startSec": 2.34,
+          "endSec": 2.48
+        },
+        {
+          "startSec": 2.57,
+          "endSec": 2.71
+        },
+        {
+          "startSec": 3.37,
+          "endSec": 3.51
+        },
+        {
+          "startSec": 3.59,
+          "endSec": 3.73
+        },
+        {
+          "startSec": 3.82,
+          "endSec": 3.96
+        }
+      ],
+      "phrases": [
+        {
+          "startSec": 0.4,
+          "endSec": 0.99
+        },
+        {
+          "startSec": 2.12,
+          "endSec": 2.71
+        },
+        {
+          "startSec": 3.37,
+          "endSec": 3.96
+        }
+      ],
+      "pitchPoints": [
+        {
+          "timeSec": 0.42,
+          "level": 3
+        },
+        {
+          "timeSec": 0.515,
+          "level": 2
+        },
+        {
+          "timeSec": 0.64,
+          "level": 3
+        },
+        {
+          "timeSec": 0.735,
+          "level": 3
+        },
+        {
+          "timeSec": 0.87,
+          "level": 3
+        },
+        {
+          "timeSec": 0.965,
+          "level": 2
+        },
+        {
+          "timeSec": 2.14,
+          "level": 3
+        },
+        {
+          "timeSec": 2.235,
+          "level": 2
+        },
+        {
+          "timeSec": 2.36,
+          "level": 3
+        },
+        {
+          "timeSec": 2.455,
+          "level": 3
+        },
+        {
+          "timeSec": 2.59,
+          "level": 3
+        },
+        {
+          "timeSec": 2.685,
+          "level": 2
+        },
+        {
+          "timeSec": 3.39,
+          "level": 3
+        },
+        {
+          "timeSec": 3.485,
+          "level": 2
+        },
+        {
+          "timeSec": 3.61,
+          "level": 3
+        },
+        {
+          "timeSec": 3.705,
+          "level": 3
+        },
+        {
+          "timeSec": 3.84,
+          "level": 3
+        },
+        {
+          "timeSec": 3.935,
+          "level": 2
+        }
+      ],
+      "displayOrder": 2
+    },
+    {
+      "clipId": "suzume-call",
+      "birdId": "suzume",
+      "callType": "call",
+      "audioPath": "assets/audio/suzume-call.wav",
+      "durationSec": 5.5,
+      "features": {
+        "pitch": "high",
+        "interval": "even",
+        "repetition": "repeated"
+      },
+      "vocalIntervals": [
+        {
+          "startSec": 0.55,
+          "endSec": 0.97
+        },
+        {
+          "startSec": 1.65,
+          "endSec": 2.07
+        },
+        {
+          "startSec": 2.75,
+          "endSec": 3.17
+        },
+        {
+          "startSec": 3.85,
+          "endSec": 4.27
+        },
+        {
+          "startSec": 4.95,
+          "endSec": 5.37
+        }
+      ],
+      "phrases": [
+        {
+          "startSec": 0.55,
+          "endSec": 0.97
+        },
+        {
+          "startSec": 1.65,
+          "endSec": 2.07
+        },
+        {
+          "startSec": 2.75,
+          "endSec": 3.17
+        },
+        {
+          "startSec": 3.85,
+          "endSec": 4.27
+        },
+        {
+          "startSec": 4.95,
+          "endSec": 5.37
+        }
+      ],
+      "pitchPoints": [
+        {
+          "timeSec": 0.57,
+          "level": 4
+        },
+        {
+          "timeSec": 0.758,
+          "level": 5
+        },
+        {
+          "timeSec": 0.945,
+          "level": 4
+        },
+        {
+          "timeSec": 1.67,
+          "level": 4
+        },
+        {
+          "timeSec": 1.857,
+          "level": 5
+        },
+        {
+          "timeSec": 2.045,
+          "level": 4
+        },
+        {
+          "timeSec": 2.77,
+          "level": 4
+        },
+        {
+          "timeSec": 2.958,
+          "level": 5
+        },
+        {
+          "timeSec": 3.145,
+          "level": 4
+        },
+        {
+          "timeSec": 3.87,
+          "level": 4
+        },
+        {
+          "timeSec": 4.058,
+          "level": 5
+        },
+        {
+          "timeSec": 4.245,
+          "level": 4
+        },
+        {
+          "timeSec": 4.97,
+          "level": 4
+        },
+        {
+          "timeSec": 5.157,
+          "level": 5
+        },
+        {
+          "timeSec": 5.345,
+          "level": 4
+        }
+      ],
+      "displayOrder": 3
+    },
+    {
+      "clipId": "karugamo-call",
+      "birdId": "karugamo",
+      "callType": "call",
+      "audioPath": "assets/audio/karugamo-call.wav",
+      "durationSec": 6,
+      "features": {
+        "pitch": "low",
+        "interval": "irregular",
+        "repetition": "changing"
+      },
+      "vocalIntervals": [
+        {
+          "startSec": 0.5,
+          "endSec": 0.8
+        },
+        {
+          "startSec": 0.96,
+          "endSec": 1.32
+        },
+        {
+          "startSec": 2.4,
+          "endSec": 2.82
+        },
+        {
+          "startSec": 4.19,
+          "endSec": 4.57
+        },
+        {
+          "startSec": 4.66,
+          "endSec": 4.95
+        },
+        {
+          "startSec": 5.12,
+          "endSec": 5.56
+        }
+      ],
+      "phrases": [
+        {
+          "startSec": 0.5,
+          "endSec": 1.32
+        },
+        {
+          "startSec": 2.4,
+          "endSec": 2.82
+        },
+        {
+          "startSec": 4.19,
+          "endSec": 5.56
+        }
+      ],
+      "pitchPoints": [
+        {
+          "timeSec": 0.52,
+          "level": 1
+        },
+        {
+          "timeSec": 0.648,
+          "level": 2
+        },
+        {
+          "timeSec": 0.775,
+          "level": 1
+        },
+        {
+          "timeSec": 0.98,
+          "level": 2
+        },
+        {
+          "timeSec": 1.295,
+          "level": 1
+        },
+        {
+          "timeSec": 2.42,
+          "level": 2
+        },
+        {
+          "timeSec": 2.607,
+          "level": 1
+        },
+        {
+          "timeSec": 2.795,
+          "level": 1
+        },
+        {
+          "timeSec": 4.21,
+          "level": 1
+        },
+        {
+          "timeSec": 4.377,
+          "level": 2
+        },
+        {
+          "timeSec": 4.545,
+          "level": 1
+        },
+        {
+          "timeSec": 4.68,
+          "level": 2
+        },
+        {
+          "timeSec": 4.925,
+          "level": 1
+        },
+        {
+          "timeSec": 5.14,
+          "level": 2
+        },
+        {
+          "timeSec": 5.337,
+          "level": 1
+        },
+        {
+          "timeSec": 5.535,
+          "level": 1
+        }
+      ],
+      "displayOrder": 4
+    }
+  ],
+  "prompts": [
+    {
+      "promptId": "single-uguisu-song",
+      "difficulty": "single",
+      "sources": [
+        {
+          "clipId": "uguisu-song",
+          "offsetSec": 0
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "single-uguisu-call",
+      "difficulty": "single",
+      "sources": [
+        {
+          "clipId": "uguisu-call",
+          "offsetSec": 0
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "single-suzume-call",
+      "difficulty": "single",
+      "sources": [
+        {
+          "clipId": "suzume-call",
+          "offsetSec": 0
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "single-karugamo-call",
+      "difficulty": "single",
+      "sources": [
+        {
+          "clipId": "karugamo-call",
+          "offsetSec": 0
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "overlap-uguisu-song-suzume-call",
+      "difficulty": "overlap",
+      "sources": [
+        {
+          "clipId": "suzume-call",
+          "offsetSec": 0
+        },
+        {
+          "clipId": "uguisu-song",
+          "offsetSec": 0.31
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "overlap-uguisu-song-karugamo-call",
+      "difficulty": "overlap",
+      "sources": [
+        {
+          "clipId": "karugamo-call",
+          "offsetSec": 0
+        },
+        {
+          "clipId": "uguisu-song",
+          "offsetSec": 0.26
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "overlap-uguisu-call-suzume-call",
+      "difficulty": "overlap",
+      "sources": [
+        {
+          "clipId": "suzume-call",
+          "offsetSec": 0
+        },
+        {
+          "clipId": "uguisu-call",
+          "offsetSec": 0.26
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "overlap-uguisu-call-karugamo-call",
+      "difficulty": "overlap",
+      "sources": [
+        {
+          "clipId": "karugamo-call",
+          "offsetSec": 0
+        },
+        {
+          "clipId": "uguisu-call",
+          "offsetSec": 0.21
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    },
+    {
+      "promptId": "overlap-suzume-call-karugamo-call",
+      "difficulty": "overlap",
+      "sources": [
+        {
+          "clipId": "suzume-call",
+          "offsetSec": 0
+        },
+        {
+          "clipId": "karugamo-call",
+          "offsetSec": 0.16
+        }
+      ],
+      "choiceBirdIds": [
+        "uguisu",
+        "suzume",
+        "karugamo"
+      ]
+    }
+  ]
+}

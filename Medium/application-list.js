@@ -6,7 +6,9 @@ window.applicationList = [
 	{"path":"mimi-no-yacho-techo/index.html","name":"耳の野鳥手帖","description":"野鳥3種の練習用合成音を図鑑で絞り込んで試聴し、2つの音源を区間ループで聞き比べてメモを残せます。鳴き声クイズと間違えた問題の復習ができ、録音や音声ファイルを添えた観察記録をブラウザ内で保存・編集できます。"},
 	{"path":"otomado/index.html","name":"音窓","description":"取り込んだ音声を聞き返し、気になる区間をカードにして音の散歩を組み立てるアプリ。"},
 	{"path":"rangai-biyori/index.html","name":"欄外日和","description":"資料を読みながら欄外メモを残し、読み返したい箇所やそこから生まれた問いを整理できます。"},
+	{"path":"refrigerator-next-year/index.html","name":"冷蔵庫の奥から、来年へ","description":"冷蔵庫の食材と残量を管理し、参加者が選んだ食材・調理器具・時間の条件から献立を決められます。食後の記録を確定すると使用量が在庫に反映され、履歴から翌年に開く伝言を残せます。"},
 	{"path":"roji-no-chokoshitsu/index.html","name":"路地の調光室","description":"今の地図と古地図を重ねて散歩の経路を考え、道中の発見を記録できます。"},
 	{"path":"shiki-town-duty/index.html","name":"四季のまち当番","description":"季節ごとに街を見回り、場所の様子や掲示を手がかりに当番の判断をするゲーム。"},
+	{"path":"torigoe-note/index.html","name":"鳥声ノート","description":"鳥のさえずりや地鳴きの合成音を図鑑で調べ、2つの音声を聞き比べられます。1羽または2羽の声を聞き分ける練習、観察記録と聞き分けメモの保存、間違えた組み合わせや保留中の観察の復習ができます。"},
 	{"path":"yohaku-editorial/index.html","name":"余白編集室","description":"地域の資料から問いに合う根拠を選び、編集ルールに沿って記事の構成を組み立てるゲーム。"}
 ];

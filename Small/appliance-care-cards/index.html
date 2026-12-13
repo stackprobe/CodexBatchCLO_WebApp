@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>家電お手入れカード</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"><span class="icon icon-clipboard"></span></span>
+        家電お手入れカード
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="storage-error" class="error-banner" role="alert" hidden></p>
+
+    <section id="list-view" aria-labelledby="list-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="list-title" tabindex="-1">お手入れカード</h1>
+          <p>家電のお手入れ手順と実施日を、カードで管理できます。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit"></div>
+          <div class="art-back"></div>
+          <div class="art-paper">
+            <span class="art-clip"></span>
+            <span class="art-line"><i></i><b></b></span>
+            <span class="art-line"><i></i><b></b></span>
+            <span class="art-line"><i></i><b></b></span>
+          </div>
+          <span class="art-spark spark-large"></span><span class="art-spark spark-small"></span>
+        </div>
+      </div>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="section-head">
+          <div class="section-title">
+            <h2 id="collection-title">カード一覧</h2>
+            <span id="card-count" class="count" aria-live="polite">0件</span>
+          </div>
+          <button id="new-card" class="button primary" type="button"><span class="icon icon-plus" aria-hidden="true"></span>新規カード</button>
+        </div>
+        <div class="search-box">
+          <span class="icon icon-search" aria-hidden="true"></span>
+          <input id="search" type="search" aria-label="カードを検索" placeholder="型番・作業名で検索">
+        </div>
+        <div id="card-list" class="card-list"></div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-mark" aria-hidden="true"><span class="icon icon-clipboard"></span></span>
+          <h3 id="empty-title">カードはまだありません</h3>
+          <p id="empty-help">「新規カード」から、型番とお手入れの手順を登録しましょう。</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="form-view" class="subpage" aria-labelledby="form-title" hidden>
+      <h1 id="form-title" tabindex="-1">新規カード</h1>
+      <form id="card-form" class="panel" novalidate>
+        <div class="form-pair">
+          <div class="field">
+            <label for="model">型番 <span class="required">必須</span></label>
+            <input id="model" name="model" required aria-describedby="model-error">
+            <p class="field-error" id="model-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="task">作業名 <span class="required">必須</span></label>
+            <input id="task" name="task" required aria-describedby="task-error">
+            <p class="field-error" id="task-error" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="steps">手順 <span class="required">必須</span></label>
+          <p class="field-help" id="steps-help">1行に1つずつ、作業する順に入力してください。</p>
+          <textarea id="steps" name="steps" rows="5" required aria-describedby="steps-help steps-error"></textarea>
+          <p class="field-error" id="steps-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="notes">注意点 <span class="optional">任意</span></label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="pages">説明書のページ番号 <span class="optional">任意</span></label>
+          <input id="pages" name="pages" placeholder="例：12–14">
+        </div>
+        <div class="form-actions">
+          <button id="cancel" class="button secondary" type="button">キャンセル</button>
+          <button class="button primary" type="submit">保存</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="detail-view" class="subpage" aria-labelledby="detail-title" hidden>
+      <div class="detail-nav">
+        <button id="back" class="button back" type="button"><span class="icon icon-chevron" aria-hidden="true"></span>一覧に戻る</button>
+        <button id="edit" class="button secondary" type="button">編集</button>
+      </div>
+      <div class="detail-header">
+        <p id="detail-model" class="model"></p>
+        <h1 id="detail-title" tabindex="-1"></h1>
+        <p class="last-date">最終実施日 <strong id="detail-date"></strong></p>
+      </div>
+      <div id="detail-meta" class="panel detail-meta" hidden>
+        <div id="notes-block"><h2>注意点</h2><p id="detail-notes"></p></div>
+        <div id="pages-block"><h2>説明書のページ番号</h2><p id="detail-pages"></p></div>
+      </div>
+      <section class="panel checklist-panel" aria-labelledby="checklist-title">
+        <div class="section-head">
+          <h2 id="checklist-title">チェックリスト</h2>
+          <span id="progress-count" class="count"></span>
+        </div>
+        <ul id="checklist" class="checklist"></ul>
+        <div id="complete-state" class="complete-state" hidden>
+          <p role="status" id="complete-message"></p>
+          <button id="restart" class="button primary" type="button">次のお手入れを開始</button>
+        </div>
+      </section>
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <h2 id="history-title">実施履歴</h2>
+        <p id="history-empty">実施履歴はまだありません。</p>
+        <ul id="history"></ul>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span class="icon icon-lock" aria-hidden="true"></span>
+      カードと実施履歴は、このブラウザに保存されます。
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 window.applicationList = [
 	{"path":"after-school-rehearsal-pot/index.html","name":"放課後のリハーサル鉢","description":"音楽室と生徒の空き時間を重ね、全員が合奏できる候補を葉で示す日程調整アプリ。"},
 	{"path":"ano-mise-memo/index.html","name":"あの店メモ","description":"出先で見つけた店を写真や現在地で記録し、店名を忘れても探せるブラウザアプリ。"},
+	{"path":"appliance-care-cards/index.html","name":"家電お手入れカード","description":"家電の手入れ手順を型番別にカード化し、チェックリストと実施日をブラウザに保存します。"},
 	{"path":"bakery-prep-board/index.html","name":"パン屋の開店前仕込みボード","description":"パンの仕込みと材料確認を整理し、開店時刻とオーブンの空き時間に合わせて焼成順を決めるツール。"},
 	{"path":"entryway-last-memo/index.html","name":"玄関ラストメモ","description":"玄関で思い出した持ち物や用事を、外出先に合わせて出発前に確認するメモ。"},
 	{"path":"fridge-back-bites/index.html","name":"冷蔵庫の奥から一皿","description":"冷蔵庫に残った食材を使い切りたい日で並べ、残量に合う一皿を探せます。"},
